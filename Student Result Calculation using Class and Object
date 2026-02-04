@@ -1,0 +1,50 @@
+public class Main {
+
+    String studentName;
+    String subject;
+    int marksObtained;
+    int totalMarks;
+
+    // Constructor
+    Main(String studentName, String subject, int marksObtained, int totalMarks) {
+        this.studentName = studentName;
+        this.subject = subject;
+        this.marksObtained = marksObtained;
+        this.totalMarks = totalMarks;
+    }
+
+    double calculatePercentage() {
+        return (marksObtained * 100.0) / totalMarks;
+    }
+
+    String calculateGrade() {
+        double percentage = calculatePercentage();
+
+        if (percentage >= 90) return "A+";
+        else if (percentage >= 80) return "A";
+        else if (percentage >= 70) return "B";
+        else if (percentage >= 60) return "C";
+        else if (percentage >= 50) return "D";
+        else return "F";
+    }
+
+    void displayResult() {
+        System.out.println("Student Name : " + studentName);
+        System.out.println("Subject      : " + subject);
+        System.out.println("Marks        : " + marksObtained + "/" + totalMarks);
+        System.out.println("Percentage   : " + calculatePercentage() + "%");
+        System.out.println("Grade        : " + calculateGrade());
+        System.out.println("---------------------------------");
+    }
+
+    public static void main(String[] args) {
+
+        Main r1 = new Main("Rohan", "Mathematics", 85, 100);
+        Main r2 = new Main("Arya", "Science", 98, 100);
+        Main r3 = new Main("Raunak", "Social Studies", 99, 100);
+
+        r1.displayResult();
+        r2.displayResult();
+        r3.displayResult();
+    }
+}
